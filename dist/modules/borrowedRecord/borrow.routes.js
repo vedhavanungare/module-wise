@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const borrow_controller_1 = require("./borrow.controller");
+const router = (0, express_1.Router)();
+router.get('/borrowedRecords', borrow_controller_1.getBorrowRecords);
+router.post('/createBorrowRecords', borrow_controller_1.borrowRecord);
+router.get('/getBorrowRecordOfItem/:itemId', borrow_controller_1.getSpecificRecord);
+router.get('/returnItem/:itemId', borrow_controller_1.returnItem);
+exports.default = router;

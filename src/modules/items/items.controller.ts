@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express'
 import { AppError } from '../../utils/AppError.util'
 import itemTable from './items.table'
 import { addItemType } from './addItem.type'
-import { fetchRecords, findId, createRecord, findIdById, fidAllAvailable, availabilityOfItem } from './items.service'
+import { fetchRecords, findId, createRecord, findIdById, fidAllAvailable, availabilityOfItem, chkCRONController } from './items.service'
 
 export const getItems = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -106,6 +106,20 @@ export const updateItemAvailability = async (req: Request, res: Response, next: 
             error: false,
             message: 'Availability has been updated.',
             data: affectedRows
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const chkCronApi = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const msg = await chkCRONController()
+        return res.status(200).json({
+            success: true,
+            error: false,
+            message: 'CRON api fetched successfully.',
+            data: msg
         })
     } catch (error) {
         next(error)

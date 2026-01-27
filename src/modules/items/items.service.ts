@@ -50,3 +50,18 @@ export const availabilityOfItem = async (id: number, updateAvailability: boolean
         throw new Error("Failed to fetch available");
     }
 }
+
+export const chkCRONController = async () => {
+    try {
+        const data = {
+            name: 'New Item'
+        }
+
+        const d = await items.create(data)
+
+        return console.log('data added successfully');
+
+    } catch (error) {
+        throw new Error('Failed to add new record through CRON job api')
+    }
+}
